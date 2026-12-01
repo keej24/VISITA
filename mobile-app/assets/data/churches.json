@@ -1,0 +1,15 @@
+[
+  {
+    "id": "demo_baclayon",
+    "name": "Baclayon Church",
+    "fullName": "Immaculate Conception of the Virgin Mary Parish Church",
+    "location": "Baclayon, Bohol",
+    "imageUrl": "assets/images/baclayon.jpg",
+    "architecturalStyle": "baroque",
+    "heritageClassification": "national",
+    "diocese": "Tagbilaran",
+    "foundingYear": 1595,
+    "latitude": 9.6223,
+    "longitude": 123.9136
+  }
+]

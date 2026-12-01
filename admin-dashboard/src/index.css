@@ -1,0 +1,404 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Hide browser's native password reveal buttons to prevent duplicates with custom toggles */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+
+input::-webkit-credentials-auto-fill-button,
+input::-webkit-clear-button {
+  display: none !important;
+}
+
+/* For Safari */
+input::-webkit-textfield-decoration-container {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Catholic Heritage-Inspired Design System for Chancery Office Dashboard */
+
+@layer base {
+  :root {
+    /* Background System */
+    --background: 33 100% 98%;
+    --foreground: 220 39% 11%;
+
+    /* Card System */
+    --card: 0 0% 100%;
+    --card-foreground: 220 39% 11%;
+
+    /* Popover System */
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 39% 11%;
+
+    /* Primary - Deep Ecclesiastical Blue */
+    --primary: 220 72% 24%;
+    --primary-foreground: 33 100% 98%;
+    --primary-light: 220 55% 35%;
+    --primary-dark: 220 84% 18%;
+
+    /* Secondary - Warm Cream */
+    --secondary: 33 100% 96%;
+    --secondary-foreground: 220 39% 11%;
+
+    /* Muted - Soft Neutral */
+    --muted: 30 25% 92%;
+    --muted-foreground: 220 13% 46%;
+
+    /* Accent - Sacred Gold */
+    --accent: 43 96% 56%;
+    --accent-foreground: 220 39% 11%;
+    --accent-light: 43 74% 70%;
+    --accent-glow: 43 96% 56%;
+
+    /* Heritage Palette */
+    --heritage-cream: 33 100% 96%;
+    --heritage-ivory: 33 100% 98%;
+    --heritage-gold: 43 96% 56%;
+    --heritage-blue: 220 72% 24%;
+    --heritage-blue-light: 220 55% 35%;
+
+    /* Status Colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 98%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 98%;
+
+    /* Interface Elements */
+    --border: 30 25% 88%;
+    --input: 30 25% 92%;
+    --ring: 43 96% 56%;
+
+    --radius: 0.5rem;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-light)));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--accent-light)));
+    --gradient-heritage: linear-gradient(135deg, hsl(var(--heritage-blue)), hsl(var(--heritage-gold) / 0.1));
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)), hsl(var(--secondary) / 0.3));
+
+    /* Shadows */
+    --shadow-soft: 0 2px 8px -2px hsl(var(--primary) / 0.1);
+    --shadow-medium: 0 4px 16px -4px hsl(var(--primary) / 0.15);
+    --shadow-strong: 0 8px 32px -8px hsl(var(--primary) / 0.2);
+    --shadow-accent: 0 4px 16px -4px hsl(var(--accent) / 0.3);
+
+    /* Sidebar - Default (Chancery) */
+    --sidebar-background: 220 72% 24%;
+    --sidebar-foreground: 33 100% 98%;
+    --sidebar-primary: 43 96% 56%;
+    --sidebar-primary-foreground: 220 39% 11%;
+    --sidebar-accent: 220 55% 35%;
+    --sidebar-accent-foreground: 33 100% 98%;
+    --sidebar-border: 220 84% 18%;
+    --sidebar-ring: 43 96% 56%;
+  }
+
+  .dark {
+    --background: 222.2 20% 15%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 20% 18%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 20% 15%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-medium;
+  }
+}
+
+@layer components {
+  /* Heritage Card Components */
+  .heritage-card {
+    @apply bg-card border border-border rounded-lg shadow-[var(--shadow-soft)] backdrop-blur-sm;
+    background: var(--gradient-card);
+  }
+
+  .heritage-card-accent {
+    @apply heritage-card border-accent/20;
+    box-shadow: var(--shadow-accent);
+  }
+
+  /* Button Variants */
+  .btn-heritage {
+    @apply bg-gradient-to-r from-primary to-primary-light text-primary-foreground hover:shadow-[var(--shadow-medium)] transition-all duration-200;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-accent-foreground hover:bg-accent-light hover:shadow-[var(--shadow-accent)] transition-all duration-200;
+  }
+
+  /* Sidebar Enhancements */
+  .sidebar-nav-item {
+    @apply relative flex items-center gap-3 rounded-lg px-3 py-2 text-sidebar-foreground/80 transition-all duration-200 hover:bg-sidebar-accent hover:text-sidebar-foreground;
+  }
+
+  .sidebar-nav-item.active {
+    @apply bg-sidebar-accent text-sidebar-foreground;
+  }
+
+  .sidebar-nav-item.active::before {
+    @apply absolute left-0 top-0 h-full w-1 bg-sidebar-primary rounded-r;
+    content: '';
+  }
+
+  /* Active icon gets primary color (sky blue for parish) */
+  .sidebar-parish .sidebar-nav-item.active > svg {
+    color: hsl(var(--sidebar-primary));
+  }
+
+  /* Active icon gets primary color (teal for museum) */
+  .sidebar-museum .sidebar-nav-item.active > svg {
+    color: hsl(var(--sidebar-primary));
+  }
+
+  /* Inactive icons for museum get warm gold tone */
+  .sidebar-museum .sidebar-nav-item:not(.active) > svg {
+    color: hsl(45 90% 65%); /* Warm gold #f4c542 for inactive icons */
+  }
+
+  /* Hover state icons for museum get brighter gold */
+  .sidebar-museum .sidebar-nav-item:hover:not(.active) > svg {
+    color: hsl(45 95% 75%); /* Brighter gold #f7d770 on hover */
+  }
+
+  /* Enhanced Sidebar Functionality */
+  .sidebar-nav-item:focus-visible {
+    @apply ring-2 ring-sidebar-ring ring-offset-2 outline-none;
+  }
+
+  .sidebar-nav-item > .badge {
+    @apply bg-sidebar-primary/20 text-sidebar-primary border-sidebar-primary/30;
+  }
+
+  .sidebar-nav-item.active > .badge {
+    @apply bg-sidebar-primary text-sidebar-primary-foreground border-sidebar-primary;
+  }
+
+  /* Responsive Sidebar */
+  @media (max-width: 768px) {
+    .sidebar-nav-item {
+      @apply text-sm py-3;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .sidebar-nav-item {
+      @apply py-2 px-2 text-xs;
+    }
+  }
+
+  /* Smooth transitions for collapsing */
+  .sidebar-transition {
+    @apply transition-all duration-300 ease-in-out;
+  }
+
+  /* Tooltip styles for collapsed sidebar */
+  .sidebar-tooltip {
+    @apply absolute left-full ml-2 px-2 py-1 bg-gray-900 text-white text-xs rounded-md opacity-0 pointer-events-none transition-opacity duration-200 whitespace-nowrap z-50;
+  }
+
+  .sidebar-nav-item:hover .sidebar-tooltip {
+    @apply opacity-100;
+  }
+
+  /* Heritage Classification Badges */
+  .heritage-badge-icp {
+    @apply bg-yellow-500/20 text-yellow-600 border-yellow-500/30;
+  }
+
+  .heritage-badge-nct {
+    @apply bg-blue-500/20 text-blue-600 border-blue-500/30;
+  }
+
+  .heritage-badge-review {
+    @apply bg-gray-500/20 text-gray-600 border-gray-500/30;
+  }
+
+  .heritage-badge-urgent {
+    @apply bg-red-500/20 text-red-600 border-red-500/30 animate-pulse;
+  }
+
+  /* Museum Researcher Sidebar Enhancements */
+  .museum-quick-action {
+    @apply w-full flex items-center gap-2 px-2 py-1.5 text-xs rounded-md transition-colors duration-200;
+  }
+
+  .museum-quick-action:hover {
+    @apply transform scale-105;
+  }
+
+  /* Heritage Classification Icons */
+  .heritage-crown {
+    @apply text-yellow-500 drop-shadow-sm;
+  }
+
+  .heritage-award {
+    @apply text-blue-500 drop-shadow-sm;
+  }
+
+  .heritage-star {
+    @apply text-gray-500;
+  }
+
+  /* Stats Cards */
+  .stats-card {
+    @apply heritage-card p-6 hover:shadow-[var(--shadow-medium)] transition-all duration-200;
+  }
+
+  .stats-value {
+    @apply text-2xl font-bold text-primary;
+  }
+
+  .stats-label {
+    @apply text-sm text-muted-foreground font-medium;
+  }
+
+  /* Parish Dashboard Enhancements */
+  .parish-card-ui {
+    @apply bg-white border border-purple-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 backdrop-blur-sm;
+    background: linear-gradient(145deg, rgba(255,255,255,0.9), rgba(243,232,255,0.3));
+  }
+
+  .parish-section-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6;
+  }
+
+  .parish-primary-btn {
+    @apply bg-gradient-to-r from-purple-600 to-purple-700 text-white hover:from-purple-700 hover:to-purple-800 shadow-lg hover:shadow-xl transition-all duration-200 font-medium;
+  }
+
+  .parish-card-hover {
+    @apply hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer;
+  }
+
+  .parish-gradient-bg {
+    background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 50%, #ede9fe 100%);
+  }
+
+  .parish-stat-icon {
+    @apply w-12 h-12 p-3 rounded-full bg-gradient-to-br from-purple-500 to-purple-600 text-white shadow-lg;
+  }
+
+  .parish-progress-bar {
+    @apply bg-gradient-to-r from-purple-500 to-purple-600 rounded-full transition-all duration-500;
+  }
+
+  .parish-quick-action {
+    @apply bg-gradient-to-r from-purple-50 to-purple-100 hover:from-purple-100 hover:to-purple-200 border border-purple-200 text-purple-700 hover:text-purple-800 transition-all duration-200 rounded-lg p-3;
+  }
+
+  /* Table Enhancements */
+  .data-table {
+    @apply heritage-card overflow-hidden;
+  }
+
+  .table-header {
+    @apply bg-secondary/50 text-secondary-foreground font-semibold;
+  }
+
+  .table-row {
+    @apply border-b border-border/50 hover:bg-secondary/30 transition-colors duration-150;
+  }
+
+  /* Role-specific Sidebar Colors */
+  .sidebar-parish {
+    --sidebar-background: 158 50% 18%;  /* Lighter Emerald - softer green */
+    --sidebar-foreground: 152 81% 96%;  /* Emerald-50 #ecfdf5 for text */
+    --sidebar-primary: 160 84% 39%;     /* Emerald-600 #059669 for primary elements */
+    --sidebar-primary-foreground: 0 0% 100%;  /* White text on primary */
+    --sidebar-accent: 158 50% 24%;      /* Lighter emerald for hover states */
+    --sidebar-accent-foreground: 152 81% 96%;  /* Light text on accent */
+    --sidebar-border: 158 45% 28%;      /* Lighter emerald for borders */
+    --sidebar-ring: 160 84% 39%;        /* Emerald-600 focus ring */
+  }
+
+  .sidebar-museum {
+    --sidebar-background: 42 78% 18%;   /* Classic Museum Gold #523d0a - antique gold, balanced */
+    --sidebar-foreground: 48 100% 96%;  /* Light gold-cream #fffef5 - warm text */
+    --sidebar-primary: 43 96% 56%;      /* Bright Gold #eab308 - golden accent instead of teal */
+    --sidebar-primary-foreground: 42 78% 18%;  /* Dark gold text on primary */
+    --sidebar-accent: 42 70% 28%;       /* Lighter gold #7a5910 - hover state */
+    --sidebar-accent-foreground: 48 100% 96%;   /* Light text on accent */
+    --sidebar-border: 42 65% 35%;       /* Border gold #9a7016 for dividers */
+    --sidebar-ring: 43 96% 56%;         /* Bright gold focus ring */
+  }
+
+  .sidebar-chancery {
+    /* Uses default sidebar colors already defined in :root */
+  }
+
+  /* Mobile-specific utilities */
+  .touch-manipulation {
+    touch-action: manipulation;
+  }
+
+  /* Improved touch targets for mobile */
+  @media (max-width: 640px) {
+    .btn, button {
+      min-height: 44px;
+      min-width: 44px;
+    }
+  }
+
+  /* Prevent horizontal overflow on mobile */
+  .overflow-x-safe {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  /* Mobile-friendly scrolling */
+  .scroll-smooth-mobile {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+
+  /* Safe area insets for notched phones */
+  .safe-area-inset {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
