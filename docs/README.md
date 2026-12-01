@@ -1,40 +1,40 @@
-# VISITA System Documentation
+# VISITA – System Documentation
 
-This directory contains all project documentation organized by category.
+This directory contains supplementary technical documentation for
+VISITA: Bohol Churches Information System, a research innovation
+developed at Holy Name University.
 
-## Directory Structure
+## System Overview
 
-```
-docs/
-├── implementation/    # Implementation plans, phase reports, summaries
-├── features/         # Feature-specific documentation (announcements, church details, etc.)
-├── security/         # Security setup, Firebase configuration, authentication
-├── guides/           # Quick start, deployment, and how-to guides
-└── README.md        # This file
-```
+VISITA is an integrated web and mobile-based platform designed
+to support church information management, cultural heritage
+preservation, and religious tourism in Bohol.
 
-## Quick Links
+## Core System Features
 
-### Getting Started
-- [Quick Start Guide](guides/QUICK_START_GUIDE.md) - Start here for immediate setup
-- [Deployment Guide](guides/DEPLOYMENT_GUIDE.md) - Production deployment instructions
+- Church information management and validation
+- Interactive church mapping
+- 360-degree virtual tours
+- GPS-verified church visits
+- Announcement management
+- User feedback and reviews
+- Report generation and analytics
 
-### Implementation
-- [Implementation Summary](implementation/IMPLEMENTATION_SUMMARY.md) - Complete feature status
-- [Implementation Plan](implementation/IMPLEMENTATION_PLAN.md) - Detailed 4-week plan
-- [Phase 3 Progress](implementation/PHASE_3_SESSION_SUMMARY_OCT8.md) - Latest session summary
+## Technology Stack
 
-### Security
-- [Security Setup Guide](security/SECURITY_SETUP_GUIDE.md) - Firebase security configuration
-- [API Key Restrictions](guides/HOW_TO_RESTRICT_API_KEYS.md) - Restrict Firebase API keys
-- [Authentication Flow](security/AUTHENTICATION_FLOW_SETUP.md) - Auth implementation
+- Web Application: React and TypeScript
+- Mobile Application: Flutter and Dart
+- Backend Services: Firebase
+- Mapping: OpenStreetMap
+- Virtual Tours: Pannellum
 
-### Features
-- [Announcement Features](features/) - Announcement system documentation
-- [Church Detail Improvements](features/) - Church detail screen enhancements
-- [Pagination](features/PAGINATION_INTEGRATION_COMPLETE.md) - Data pagination
-- [Feedback System](features/FEEDBACK_INTEGRATION_COMPLETE.md) - User feedback management
+## Research Evaluation
 
-## Main Project README
+The system achieved an overall usability rating of 4.69 out of
+5.00, interpreted as Excellent.
 
-For the main project overview, see [../README.md](../README.md)
+## Security and Privacy
+
+Sensitive credentials, confidential information, and production
+configurations have been excluded from this public repository
+to ensure responsible disclosure and information security.
